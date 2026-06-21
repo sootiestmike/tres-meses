@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 meses contigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top:#bfe3f0;
+    --sky-bot:#fef0c7;
+    --field-back:#a9c46c;
+    --field-front:#7da94f;
+    --petal:#f6b81c;
+    --petal-deep:#e8970a;
+    --center:#6b4423;
+    --center-light:#8a5a2b;
+    --stem:#4f7a3a;
+    --ink:#5a3d1f;
+    --cream:#fffdf6;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{height:100%;}
+
+  body{
+    font-family:"Nunito Sans",sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    background:linear-gradient(180deg,var(--sky-top) 0%, #d8ecd0 45%, var(--sky-bot) 100%);
+    min-height:100vh;
+    position:relative;
+  }
+
+  /* ---- Sol ---- */
+  .sun{
+    position:fixed;
+    top:7vh; right:9vw;
+    width:130px;height:130px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, #fff6d6 0%, #ffe27a 55%, #ffcb45 100%);
+    box-shadow:0 0 60px 18px rgba(255,213,90,.55);
+    animation:sun-pulse 6s ease-in-out infinite;
+    z-index:1;
+  }
+  @keyframes sun-pulse{
+    0%,100%{box-shadow:0 0 60px 18px rgba(255,213,90,.45);}
+    50%{box-shadow:0 0 80px 28px rgba(255,213,90,.65);}
+  }
+
+  /* ---- Nubes ---- */
+  .cloud{
+    position:fixed;
+    background:rgba(255,255,255,.78);
+    border-radius:100px;
+    filter:blur(1px);
+    z-index:1;
+    opacity:.9;
+  }
+  .cloud::before,.cloud::after{
+    content:"";position:absolute;background:inherit;border-radius:50%;
+  }
+  .cloud.c1{width:140px;height:38px;top:14vh;left:-160px;animation:drift 60s linear infinite;}
+  .cloud.c1::before{width:60px;height:60px;top:-26px;left:24px;}
+  .cloud.c1::after{width:44px;height:44px;top:-16px;left:78px;}
+  .cloud.c2{width:100px;height:30px;top:26vh;left:-160px;animation:drift 85s linear infinite;animation-delay:-30s;transform:scale(.85);}
+  .cloud.c2::before{width:46px;height:46px;top:-20px;left:18px;}
+  .cloud.c2::after{width:34px;height:34px;top:-12px;left:58px;}
+  @keyframes drift{from{transform:translateX(0);}to{transform:translateX(115vw);}}
+
+  /* ---- Mensaje central ---- */
+  .hero{
+    position:relative;
+    z-index:5;
+    min-height:64vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:14vh 24px 4vh;
+  }
+
+  .eyebrow{
+    font-size:.82rem;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--petal-deep);
+    font-weight:600;
+    opacity:0;
+    animation:rise .9s ease-out .2s forwards;
+  }
+
+  .title{
+    font-family:"Fraunces",serif;
+    font-weight:300;
+    font-size:clamp(2.6rem,9vw,5.4rem);
+    line-height:1.02;
+    margin:.28em 0 .15em;
+    color:var(--ink);
+    opacity:0;
+    animation:rise 1s ease-out .45s forwards;
+  }
+  .title em{
+    font-style:italic;
+    color:var(--petal-deep);
+  }
+
+  .count{
+    font-family:"Fraunces",serif;
+    font-weight:500;
+    font-size:clamp(1rem,3.5vw,1.4rem);
+    letter-spacing:.04em;
+    color:var(--stem);
+    opacity:0;
+    animation:rise 1s ease-out .7s forwards;
+  }
+
+  .card{
+    max-width:540px;
+    margin:2.4rem auto 0;
+    background:var(--cream);
+    border:1px solid rgba(232,151,10,.25);
+    border-radius:26px;
+    padding:2.2rem 2rem;
+    box-shadow:0 22px 50px -28px rgba(90,61,31,.5);
+    opacity:0;
+    animation:rise 1s ease-out .95s forwards;
+  }
+  .card p{
+    font-size:clamp(1rem,2.6vw,1.18rem);
+    line-height:1.75;
+  }
+  .card p + p{margin-top:1rem;}
+  .signoff{
+    font-family:"Fraunces",serif;
+    font-style:italic;
+    font-size:1.25rem;
+    color:var(--petal-deep);
+    margin-top:1.4rem;
+  }
+
+  @keyframes rise{
+    from{opacity:0;transform:translateY(22px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ---- Campo de girasoles ---- */
+  .field{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    height:42vh;
+    z-index:3;
+    pointer-events:none;
+  }
+  .field svg{display:block;width:100%;height:100%;}
+
+  .stalk{transform-origin:bottom center;}
+  .sway-1{animation:sway 4.2s ease-in-out infinite;}
+  .sway-2{animation:sway 5.1s ease-in-out infinite;animation-delay:-1.2s;}
+  .sway-3{animation:sway 4.7s ease-in-out infinite;animation-delay:-2.4s;}
+  .sway-4{animation:sway 5.6s ease-in-out infinite;animation-delay:-.6s;}
+
+  @keyframes sway{
+    0%,100%{transform:rotate(-1.6deg);}
+    50%{transform:rotate(1.6deg);}
+  }
+  .flower-head{transform-origin:center;animation:bob 5s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+
+  /* ---- Pétalos flotando ---- */
+  .petal-fall{
+    position:fixed;
+    top:-40px;
+    z-index:4;
+    font-size:20px;
+    pointer-events:none;
+    will-change:transform;
+    animation:fall linear infinite;
+    opacity:.85;
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);}
+    100%{transform:translateY(112vh) rotate(360deg);}
+  }
+
+  /* corazón flotante al tocar */
+  .heart-pop{
+    position:fixed;
+    z-index:20;
+    font-size:26px;
+    pointer-events:none;
+    animation:pop 1.1s ease-out forwards;
+  }
+  @keyframes pop{
+    0%{transform:translateY(0) scale(.6);opacity:1;}
+    100%{transform:translateY(-90px) scale(1.3);opacity:0;}
+  }
+
+  footer{
+    position:relative;
+    z-index:5;
+    text-align:center;
+    padding-bottom:calc(42vh + 14px);
+    font-size:.82rem;
+    color:var(--stem);
+    opacity:.75;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;}
+    .eyebrow,.title,.count,.card{opacity:1 !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <main class="hero">
+    <h1 class="title">Tres meses<br><em>contigo, Magie</em></h1>
+
+    <div class="card">
+      <p>Gracias por estos tres meses. Realmente es algo que pasa muy muy muy rápido; nunca pensé que esto pasara tan rápido, pero es tan lindo, tan amoroso, tan bonito.</p>
+      <p>Gracias por este tiempo, Magie. No sabes cuánto es el amor que tengo hacia ti. Gracias por ser mi pareja, gracias por estar. No hay manera de agradecerte.</p>
+      <p>Y sé que dijiste que no nos diéramos nada, pero quería darte este pequeño detalle. Nunca quiero dejarte sin nada ningún mes, bebé. Me encanta hacer estas cosas.</p>
+      <p class="signoff">Gracias, bebé 💕</p>
+    </div>
+  </main>
+
+  <footer></footer>
+
+  <!-- Campo de girasoles -->
+  <div class="field" aria-hidden="true">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="petal" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stop-color="#ffd34d"/>
+          <stop offset="100%" stop-color="#e8970a"/>
+        </radialGradient>
+        <radialGradient id="center" cx="42%" cy="40%" r="65%">
+          <stop offset="0%" stop-color="#8a5a2b"/>
+          <stop offset="100%" stop-color="#5a3414"/>
+        </radialGradient>
+      </defs>
+
+      <!-- colinas de fondo -->
+      <ellipse cx="300" cy="430" rx="700" ry="180" fill="#a9c46c"/>
+      <ellipse cx="950" cy="450" rx="650" ry="170" fill="#9bbb5e"/>
+      <rect x="0" y="330" width="1200" height="90" fill="#7da94f"/>
+    </svg>
+
+    <!-- girasoles superpuestos como svg individuales para animarlos -->
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;">
+      <!-- Generados por JS -->
+      <g id="flowers"></g>
+    </svg>
+  </div>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const g=document.getElementById("flowers");
+
+  // x base, escala, clase de balanceo
+  const flowers=[
+    {x:90,  s:1.15, sway:"sway-1", y:215},
+    {x:230, s:.9,  sway:"sway-3", y:250},
+    {x:360, s:1.3, sway:"sway-2", y:190},
+    {x:520, s:1.0, sway:"sway-4", y:235},
+    {x:660, s:1.45,sway:"sway-1", y:175},
+    {x:820, s:.95, sway:"sway-3", y:245},
+    {x:950, s:1.2, sway:"sway-2", y:205},
+    {x:1100,s:1.05,sway:"sway-4", y:230},
+    {x:30,  s:.75, sway:"sway-2", y:280},
+    {x:430, s:.7,  sway:"sway-4", y:285},
+    {x:760, s:.78, sway:"sway-1", y:282},
+    {x:1040,s:.72, sway:"sway-3", y:288}
+  ];
+
+  function flower(f){
+    const grp=document.createElementNS(NS,"g");
+    grp.setAttribute("class","stalk "+f.sway);
+    grp.setAttribute("transform",`translate(${f.x},0) scale(${f.s})`);
+
+    // tallo
+    const stem=document.createElementNS(NS,"path");
+    stem.setAttribute("d",`M0,400 C-4,330 6,${f.y+40} 0,${f.y}`);
+    stem.setAttribute("stroke","#4f7a3a");
+    stem.setAttribute("stroke-width","7");
+    stem.setAttribute("fill","none");
+    stem.setAttribute("stroke-linecap","round");
+    grp.appendChild(stem);
+
+    // hojas
+    const leaf=document.createElementNS(NS,"path");
+    leaf.setAttribute("d",`M0,${f.y+90} q-34,-18 -44,-48 q34,4 44,30 z`);
+    leaf.setAttribute("fill","#5e9043");
+    grp.appendChild(leaf);
+
+    const head=document.createElementNS(NS,"g");
+    head.setAttribute("class","flower-head");
+    head.setAttribute("transform",`translate(0,${f.y})`);
+
+    // pétalos
+    for(let i=0;i<16;i++){
+      const a=(i/16)*Math.PI*2;
+      const petal=document.createElementNS(NS,"ellipse");
+      petal.setAttribute("cx",Math.cos(a)*34);
+      petal.setAttribute("cy",Math.sin(a)*34);
+      petal.setAttribute("rx","18");
+      petal.setAttribute("ry","9");
+      petal.setAttribute("fill","url(#petal)");
+      petal.setAttribute("transform",`rotate(${a*180/Math.PI} ${Math.cos(a)*34} ${Math.sin(a)*34})`);
+      head.appendChild(petal);
+    }
+    // centro
+    const c=document.createElementNS(NS,"circle");
+    c.setAttribute("r","24");
+    c.setAttribute("fill","url(#center)");
+    head.appendChild(c);
+    // textura del centro
+    for(let i=0;i<26;i++){
+      const dot=document.createElementNS(NS,"circle");
+      const r=Math.random()*18;
+      const ang=Math.random()*Math.PI*2;
+      dot.setAttribute("cx",Math.cos(ang)*r);
+      dot.setAttribute("cy",Math.sin(ang)*r);
+      dot.setAttribute("r","1.6");
+      dot.setAttribute("fill","#3e2410");
+      dot.setAttribute("opacity",".6");
+      head.appendChild(dot);
+    }
+    grp.appendChild(head);
+    return grp;
+  }
+
+  flowers.forEach(f=>g.appendChild(flower(f)));
+
+  // Pétalos cayendo
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce){
+    for(let i=0;i<14;i++){
+      const p=document.createElement("div");
+      p.className="petal-fall";
+      p.textContent="🌻";
+      p.style.left=Math.random()*100+"vw";
+      p.style.fontSize=(14+Math.random()*16)+"px";
+      p.style.animationDuration=(9+Math.random()*9)+"s";
+      p.style.animationDelay=(-Math.random()*12)+"s";
+      document.body.appendChild(p);
+    }
+  }
+
+  // Corazones al tocar / clic
+  function heart(x,y){
+    const h=document.createElement("div");
+    h.className="heart-pop";
+    h.textContent=["💛","🌻","💛","🤍"][Math.floor(Math.random()*4)];
+    h.style.left=(x-13)+"px";
+    h.style.top=(y-13)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1100);
+  }
+  window.addEventListener("click",e=>heart(e.clientX,e.clientY));
+  window.addEventListener("touchstart",e=>{
+    const t=e.touches[0]; if(t) heart(t.clientX,t.clientY);
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
